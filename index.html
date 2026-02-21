@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abraham | Frontend Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f0f1a;
+    color:white;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    background:#111;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:#7c3aed;
+    font-weight:700;
+    font-size:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#7c3aed;
+}
+
+/* HERO */
+.hero{
+    padding:150px 10% 100px;
+}
+
+.hero h1{
+    font-size:48px;
+}
+
+.hero span{
+    color:#7c3aed;
+}
+
+.typing{
+    font-size:22px;
+    margin:15px 0;
+    color:#c084fc;
+}
+
+.btn{
+    padding:12px 25px;
+    background:#7c3aed;
+    border:none;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+    color:black;
+}
+
+/* SKILLS */
+section{
+    padding:80px 10%;
+}
+
+.skills .bar{
+    margin-bottom:20px;
+}
+
+.skills p{
+    margin-bottom:5px;
+}
+
+.progress{
+    background:#1f1f2e;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress div{
+    height:10px;
+    background:#7c3aed;
+}
+
+/* PROJECTS */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1a1a2e;
+    padding:20px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    color:#c084fc;
+    margin-bottom:10px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111;
+    margin-top:40px;
+}
+</style>
+</head>
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/2347058582537?text=Hello%20Abraham,%20I%20visited%20your%20portfolio%20and%20I%20would%20like%20to%20work%20with%20you." 
+   class="whatsapp-float" 
+   target="_blank">
+   💬
+</a>
+
+<style>
+.whatsapp-float{
+    position:fixed;
+    width:60px;
+    height:60px;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    text-decoration:none;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    z-index:1000;
+    transition:0.3s;
+}
+
+.whatsapp-float:hover{
+    transform:scale(1.1);
+}
+</style>
+<body>
+
+<header>
+    <div class="logo">Abraham.dev</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Hello, I'm <span>Abraham</span></h1>
+    <div class="typing" id="typing"></div>
+    <a href="cv.pdf" download>
+        <button class="btn">Download CV</button>
+    </a>
+</section>
+
+<section id="skills" class="skills">
+    <h2>My Skills</h2>
+
+    <div class="bar">
+        <p>HTML</p>
+        <div class="progress"><div style="width:90%"></div></div>
+    </div>
+
+    <div class="bar">
+        <p>CSS</p>
+        <div class="progress"><div style="width:85%"></div></div>
+    </div>
+
+    <div class="bar">
+        <p>JavaScript</p>
+        <div class="progress"><div style="width:75%"></div></div>
+    </div>
+
+    <div class="bar">
+        <p>Responsive Design</p>
+        <div class="progress"><div style="width:80%"></div></div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>Authentication System</h3>
+            <p>Secure login & registration with validation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Business Landing Page</h3>
+            <p>Conversion-focused responsive landing page.</p>
+        </div>
+
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>Modern personal branding website.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Abraham | Frontend Developer
+</footer>
+
+<script>
+/* Typing Animation */
+const text = ["Frontend Developer", "UI/UX Enthusiast", "Creative Coder"];
+let i = 0;
+let j = 0;
+let currentText = "";
+let isDeleting = false;
+
+function type() {
+    const typingElement = document.getElementById("typing");
+    currentText = text[i];
+
+    if (!isDeleting) {
+        typingElement.textContent = currentText.slice(0, ++j);
+        if (j === currentText.length) {
+            isDeleting = true;
+            setTimeout(type, 1000);
+            return;
+        }
+    } else {
+        typingElement.textContent = currentText.slice(0, --j);
+        if (j === 0) {
+            isDeleting = false;
+            i = (i + 1) % text.length;
+        }
+    }
+    setTimeout(type, 100);
+}
+
+type();
+</script>
+
+</body>
+</html>
